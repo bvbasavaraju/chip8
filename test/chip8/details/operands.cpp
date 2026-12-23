@@ -168,3 +168,26 @@ TEST_F(operands_test, chip8_operands) {
     ASSERT_TRUE(ops.NN() == 0x23);
     ASSERT_TRUE(ops.NNN() == 0x0F23);
 }
+
+TEST_F(operands_test, acceptable_values_filtering) {
+    constexpr std::uint8_t allowed_nn[] = {0x9E, 0xA1};
+    chip8::operands_t ops;
+
+    ops.NN(0xE09E);
+    EXPECT_TRUE(ops.NN_is_valid());
+    EXPECT_TRUE(ops.NN_is_valid(allowed_nn));
+
+    ops.NN(0xE0A1);
+    EXPECT_TRUE(ops.NN_is_valid(allowed_nn));
+
+    ops.NN(0xE023);
+    EXPECT_TRUE(ops.NN_is_valid());
+    EXPECT_FALSE(ops.NN_is_valid(allowed_nn));
+
+    constexpr std::uint16_t allowed_nnn[] = {0x0200, 0x0300};
+    EXPECT_FALSE(ops.NNN_is_valid(allowed_nnn));
+    ops.NNN(0x1200);
+    EXPECT_TRUE(ops.NNN_is_valid(allowed_nnn));
+    ops.NNN(0x1234);
+    EXPECT_FALSE(ops.NNN_is_valid(allowed_nnn));
+}

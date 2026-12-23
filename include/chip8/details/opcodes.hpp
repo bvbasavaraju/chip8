@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstdint>
 #include "operands.hpp"
 #include "../utils.hpp"
@@ -47,10 +48,9 @@ template <> struct opcode_t<0> : detail::opcode_base<opcode_t<0>> {
     };
 
     [[nodiscard]] static auto validate_operands(operands_t const& operands) -> bool {
-        return ( operands.NNN_is_valid() || operands.NN_is_valid({{0xE0, 0xEE}}))
-                && !operands.X_is_valid()
-                && !operands.Y_is_valid()
-                && !operands.N_is_valid();
+        static constexpr std::array<std::uint8_t, 2> valid_nn{0xE0, 0xEE};
+        return (operands.NNN_is_valid() || operands.NN_is_valid(valid_nn)) &&
+               !operands.X_is_valid() && !operands.Y_is_valid() && !operands.N_is_valid();
     }
 
     template <typename Operations_t>
@@ -260,11 +260,9 @@ template <> struct opcode_t<8> : detail::opcode_base<opcode_t<8>> {
     };
 
     [[nodiscard]] static auto validate_operands(operands_t const& operands) -> bool {
-        return operands.X_is_valid()
-                && operands.Y_is_valid()
-                && operands.N_is_valid({{0, 1, 2, 3, 4, 5, 6, 7, 0xE}})
-                && !operands.NN_is_valid()
-                && !operands.NNN_is_valid();
+        static constexpr std::array<std::uint8_t, 9> valid_n{0, 1, 2, 3, 4, 5, 6, 7, 0xE};
+        return operands.X_is_valid() && operands.Y_is_valid() && operands.N_is_valid(valid_n) &&
+               !operands.NN_is_valid() && !operands.NNN_is_valid();
     }
 
     template <typename Operations_t>
@@ -440,11 +438,9 @@ template <> struct opcode_t<0xE> : detail::opcode_base<opcode_t<0xE>> {
     };
 
     [[nodiscard]] static auto validate_operands(operands_t const& operands) -> bool {
-        return operands.X_is_valid()
-                && !operands.Y_is_valid()
-                && !operands.N_is_valid()
-                && operands.NN_is_valid({{0x9E, 0xA1}})
-                && !operands.NNN_is_valid();
+        static constexpr std::array<std::uint8_t, 2> valid_nn{0x9E, 0xA1};
+        return operands.X_is_valid() && !operands.Y_is_valid() && !operands.N_is_valid() &&
+               operands.NN_is_valid(valid_nn) && !operands.NNN_is_valid();
     }
 
     template <typename Operations_t>
@@ -477,11 +473,10 @@ template <> struct opcode_t<0xF> : detail::opcode_base<opcode_t<0xF>> {
     };
 
     [[nodiscard]] static auto validate_operands(operands_t const& operands) -> bool {
-        return operands.X_is_valid()
-                && !operands.Y_is_valid()
-                && !operands.N_is_valid()
-                && operands.NN_is_valid({{7, 0xA, 0x15, 0x18, 0x1E, 0x29, 0x33, 0x55, 0x65}})
-                && !operands.NNN_is_valid();
+        static constexpr std::array<std::uint8_t, 9> valid_nn{7,    0xA,  0x15, 0x18, 0x1E,
+                                                              0x29, 0x33, 0x55, 0x65};
+        return operands.X_is_valid() && !operands.Y_is_valid() && !operands.N_is_valid() &&
+               operands.NN_is_valid(valid_nn) && !operands.NNN_is_valid();
     }
 
     template <typename Operations_t>
