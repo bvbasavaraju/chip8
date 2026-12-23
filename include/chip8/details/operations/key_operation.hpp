@@ -1,29 +1,41 @@
 #pragma once
 
-#include <operands.hpp>
+#include "../resources.hpp"
+
+#include <cstdint>
+#include <memory>
 
 namespace chip8 {
 
 struct key_operation_t {
-    static auto operator()(X_t const& reg, bool is_equal) -> void {
-        //TODO
+    private:
+    std::shared_ptr<resources_t> res_{};
+
+    public:
+    auto resources(std::shared_ptr<resources_t> res) -> void {
+        res_ = std::move(res);
     }
 
-    static auto operator==(X_t const& reg) -> void {
-        //TODO
+    auto skip_if_key_eq_to_reg(std::uint8_t x) -> void {
+        if (res_->key_pressed(res_->reg(x) & 0x0F)) {
+            res_->skip_instruction();
+        }
     }
 
-    static auto operator!=(X_t const& reg) -> void {
-        //TODO
+    auto skip_if_key_not_eq_to_reg(std::uint8_t x) -> void {
+        if (!res_->key_pressed(res_->reg(x) & 0x0F)) {
+            res_->skip_instruction();
+        }
     }
 
-    static auto operator()(X_t const& reg) -> void {
-        //TODO
-    }
-
-    static auto operator=(X_t const& reg) -> void {
-        //TODO
+    auto read_key_stroke(std::uint8_t x) -> void {
+        if (auto key = res_->first_pressed_key(); key.has_value()) {
+            res_->set_reg(x, *key);
+        } else {
+            // Rewind PC to re-execute FX0A until a key is pressed.
+            res_->set_pc(static_cast<std::uint16_t>(res_->pc() - 2));
+        }
     }
 };
 
-}   // namespace chip8
+} // namespace chip8
