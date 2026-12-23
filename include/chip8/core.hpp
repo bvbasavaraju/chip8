@@ -38,8 +38,24 @@ struct core_t {
         inst.execute(ops);
     }
 
-    [[nodiscard]] auto load_program(std::vector<std::uint16_t> const& pgm) -> bool {
-        return res->load_program(pgm);
+    auto step() -> void {
+        auto const raw = fetch();
+        auto const inst = decode(raw);
+        execute(inst);
+    }
+
+    [[nodiscard]] auto load_program(std::vector<std::uint16_t> const& pgm,
+                                    std::uint16_t start_addr = program_start) -> bool {
+        return res->load_program(pgm, start_addr);
+    }
+
+    [[nodiscard]] auto load_rom(std::span<std::uint8_t const> bytes,
+                                std::uint16_t start_addr = program_start) -> bool {
+        return res->load_rom(bytes, start_addr);
+    }
+
+    auto reset(bool erase_ram = true) -> void {
+        res->reset(erase_ram);
     }
 
     [[nodiscard]] auto resources() -> resources_t& {
