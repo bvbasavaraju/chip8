@@ -3,12 +3,13 @@ enable_testing()
 set(CHIP8_TEST chip8_test)
 
 add_executable(
-    ${CHIP8_TEST} 
+    ${CHIP8_TEST}
     chip8/details/instruction.cpp
     chip8/details/operands.cpp
     chip8/details/opcodes.cpp
     chip8/details/ops.cpp
-    chip8/core.cpp)
+    chip8/core.cpp
+    media/media.cpp)
 
 target_include_directories(
     ${CHIP8_TEST} 
