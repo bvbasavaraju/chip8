@@ -10,6 +10,7 @@ add_executable(
     chip8/details/operands.cpp
     chip8/details/opcodes.cpp
     chip8/details/ops.cpp
+    chip8/details/resources.cpp
     chip8/details/sprites.cpp
     chip8/core.cpp)
 
