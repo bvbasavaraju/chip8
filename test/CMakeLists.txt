@@ -15,7 +15,13 @@ add_executable(
     chip8/core.cpp
     chip8/operations.cpp
     chip8/runner.cpp
+    chip8/games.cpp
     media/media.cpp)
+
+target_compile_definitions(
+    ${CHIP8_TEST}
+    PRIVATE
+    CHIP8_GAMES_DIR="${PROJECT_SOURCE_DIR}/examples/games")
 
 target_include_directories(
     ${CHIP8_TEST} 
