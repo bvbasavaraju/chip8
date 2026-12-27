@@ -18,12 +18,7 @@ struct core_t {
     std::shared_ptr<resources_t> res;
 
     public:
-    core_t(operations_t &ops_)
-    : ops(ops_), res(std::make_shared<resources_t>()) {
-        while (res == nullptr) {
-            // As resources was not able to set, There is no way to access this instance of Chip!!
-        }
-
+    core_t(operations_t& ops_) : ops(ops_), res(std::make_shared<resources_t>()) {
         ops.resources(res);
     };
 
