@@ -6,12 +6,22 @@
 This project is a Chip8 emulator implemented in C++. It aims to faithfully emulate the Chip8 virtual machine, which was originally designed to run simple games on 1970s microcomputers. The emulator uses SDL3 for graphics rendering and window management, allowing Chip8 games to be played with modern graphical output.
 
 Key features:
-- Written in modern C++
-- SDL3-based window and rendering support (Note: integrating with SDL3 is completed, it is open to create examples with actual Chip8 games)
-- Loads and executes Chip8 ROMs
-- Modular code structure for easy extension
+- Header-only modern C++20 core (`include/chip8/`)
+- Concept-constrained, pluggable instruction handlers (`SupportsChip8Ops`)
+- Full CHIP-8 state, font sprites (`0x050`), ROM loader (`0x200`), and configurable quirks
+- SDL3-based window, input, and rendering runner (`examples/with_sdl/`)
+- Three original, unit-tested CHIP-8 games (`examples/games/`: Star Catch, Wall Pong, Lane Dodge)
 
-The project is currently under development. Contributions and feedback
+== High-Level Architecture
+
+The emulator is organized as a strictly header-only C++20 library decoupled from the SDL3 frontend and test harness:
+
+image::diagrams/architecture.svg[CHIP-8 High-Level Architecture,width=100%]
+
+- **Core Library (`include/chip8/`)**: Implements `core_t<Ops>`, instruction/opcode/operand decoding, machine state (`resources_t`), concrete instruction handlers (`operations_t`), ROM file loading, and keypad mapping. Zero SDL dependency.
+- **Media Wrappers (`include/media/`)**: Thin RAII SDL3 wrappers (`sdl`, `window_t`) built on top of an SDL-free `subsystem_state_t` helper so state tracking and window scaling are unit tested without SDL3.
+- **Frontend (`examples/with_sdl/`)**: Drives the `700 IPS` CPU loop, `60 Hz` timers, keyboard mapping, and scaled framebuffer rendering.
+- **Example Games (`examples/games/`)**: Reproducible Python assembler (`build_games.py`) producing standard `.ch8` binaries tested end-to-end against `core_t<operations_t>`.
 
 === About Chip8 Emulator
 
@@ -52,13 +62,18 @@ The instruction set is designed for flexibility and extensibility. In `include/c
 
 This modular approach is tightly integrated with:
 
-- `include/chip8/details/operands.hpp`: Provides robust operand extraction and validation, ensuring instructions receive the correct data types and values.
+- `include/chip8/details/operands.hpp`: Provides zero-allocation operand extraction and `std::span` validation.
 - `include/chip8/details/opcodes.hpp`: Defines opcode patterns and utilities for matching and decoding instructions.
 
 By separating opcode decoding, operand handling, and instruction execution, the emulator codebase remains clean and maintainable. Developers can expand the instruction set by simply adding new instruction definitions and handlers, without modifying the core emulation loop. This design encourages experimentation and supports future enhancements.
 
-=== Core
+== Feature Design Documentation
 
-Details on design and implementation of a clean API for the core emulator logic, allowing users to interact with the emulator without needing to understand its internal workings can be found below. The APIs provide methods for fetching, decoding, and executing instructions, as well as loading programs and accessing emulator resources.
-
-link:core.html[Core Emulator API Reference]
+- link:core.html[Core Emulator API & Fetch-Decode-Execute Design]
+- link:instruction.html[Instruction API Design & Dispatch Flow]
+- link:opcodes.html[Chip8 Opcodes: Overview & Specialization Hierarchy]
+- link:operands.html[Chip8 Instruction Operands: Bit Layout & Validation]
+- link:operations.html[The `SupportsChip8Ops` Concept & `operations_t`]
+- link:resources.html[Memory Map, Machine State & ROM Loader]
+- link:media_runner.html[SDL3 Media Wrappers & Frontend Runner]
+- link:games.html[Example Games & Assembler Pipeline]

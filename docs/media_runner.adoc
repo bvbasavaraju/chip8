@@ -1,0 +1,36 @@
+:source-language: c++
+:toc: left
+:toclevels: 4
+
+== SDL3 Media Wrappers & Frontend Runner
+
+The interactive frontend (`examples/with_sdl/main.cpp`) connects the SDL-free, header-only `chip8` library to SDL3 via thin RAII wrappers in `include/media/`.
+
+=== Design Diagram
+
+image::diagrams/media_runner.svg[SDL3 Frontend and Media Wrapper Loop,width=100%]
+
+=== Components
+
+- **`include/chip8/rom_loader.hpp`**: Header-only `load_rom_file(path)` validates file existence, non-empty size, and fits within `ram_size - program_start` (`3584` bytes).
+- **`include/chip8/keymap.hpp`**: `constexpr map_key_char(char)` maps QWERTY keys (`1234 / QWER / ASDF / ZXCV`, case-insensitive) to CHIP-8 hex keys `0x0`–`0xF`.
+- **`include/media/subsystem_state.hpp`**: SDL-free `subsystem_state_t` bitmask tracker and `window_config_t` integer scaling helper, unit tested in `test/media/media.cpp` without requiring SDL3 in CI.
+- **`include/media/sdl.hpp`**: RAII wrapper calling `SDL_InitSubSystem()` / `SDL_QuitSubSystem()` cleanly across multiple subsystems.
+- **`include/media/window.hpp`**: SDL3 `window_t` wrapper using `SDL_CreateWindowAndRenderer()`, integer scaling (default `12x` in the runner for `768x384`), and `render_framebuffer()`.
+
+=== Running a ROM
+
+[source,bash]
+----
+./with_sdl examples/games/catch.ch8
+# Optionally override instructions per second (default: 700):
+./with_sdl examples/games/pong.ch8 900
+----
+
+Press `ESC` or close the window to quit.
+
+=== Related Documentation
+
+- link:resources.html[Memory Map, Machine State & ROM Loader]
+- link:games.html[Example Games & Assembler Pipeline]
+- link:index.html[Chip8 Emulator Overview]
