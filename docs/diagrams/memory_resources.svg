@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 340" width="900" height="340" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+</marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+</marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="900" height="340" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Memory Map &amp; Machine State (resources.hpp)</text>
+<text x="24" y="54" font-size="12" fill="#475569">Standard CHIP-8 4 KB address space with built-in font loading and bounds-checked accessors</text>
+<text x="170" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">4 KB RAM Layout (ram_size = 4096)</text>
+<rect x="45" y="96" width="250" height="44" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<text x="170.0" y="123.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">0x000–0x04F  Reserved</text>
+<rect x="45" y="146" width="250" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="170.0" y="170" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0x050–0x09F  Font Sprites</text>
+<text x="170.0" y="189" text-anchor="middle" font-size="11" fill="#475569">16 glyphs (0–F) x 5 bytes = 80 B</text>
+<rect x="45" y="202" width="250" height="38" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<text x="170.0" y="226.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">0x0A0–0x1FF  Interpreter Area</text>
+<rect x="45" y="246" width="250" height="74" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="170.0" y="270" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">0x200–0xFFF  Program / ROM</text>
+<text x="170.0" y="289" text-anchor="middle" font-size="11" fill="#475569">program_start = 0x200 (3584 B max)</text>
+<text x="170.0" y="304" text-anchor="middle" font-size="11" fill="#475569">load_rom() / load_program()</text>
+<text x="170.0" y="319" text-anchor="middle" font-size="11" fill="#475569">PC starts at 0x200</text>
+<text x="605" y="82" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">resources_t Internal State</text>
+<rect x="360" y="96" width="235" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="477.5" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Registers &amp; Addressing</text>
+<text x="477.5" y="139" text-anchor="middle" font-size="11" fill="#475569">V0–VF (16 x uint8_t)</text>
+<text x="477.5" y="154" text-anchor="middle" font-size="11" fill="#475569">I (12-bit) | PC (12-bit)</text>
+<rect x="615" y="96" width="240" height="64" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="735.0" y="120" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Call Stack</text>
+<text x="735.0" y="139" text-anchor="middle" font-size="11" fill="#475569">16-level bounded stack</text>
+<text x="735.0" y="154" text-anchor="middle" font-size="11" fill="#475569">push_stack() / pop_stack()</text>
+<rect x="360" y="174" width="235" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="477.5" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Framebuffer (64 x 32)</text>
+<text x="477.5" y="217" text-anchor="middle" font-size="11" fill="#475569">2048 monochrome bytes</text>
+<text x="477.5" y="232" text-anchor="middle" font-size="11" fill="#475569">xor_pixel() -&gt; collision bool</text>
+<text x="477.5" y="247" text-anchor="middle" font-size="11" fill="#475569">display_dirty_ flag</text>
+<rect x="615" y="174" width="240" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="735.0" y="198" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Keypad &amp; Timers</text>
+<text x="735.0" y="217" text-anchor="middle" font-size="11" fill="#475569">16 keys: first_pressed_key()</text>
+<text x="735.0" y="232" text-anchor="middle" font-size="11" fill="#475569">delay_timer_ / sound_timer_</text>
+<text x="735.0" y="247" text-anchor="middle" font-size="11" fill="#475569">tick_timers() at 60 Hz</text>
+<rect x="360" y="256" width="495" height="64" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<text x="607.5" y="280" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Safe Fetch &amp; Reset</text>
+<text x="607.5" y="299" text-anchor="middle" font-size="11" fill="#475569">read_instruction(): sequenced big-endian read (no UB), PC += 2</text>
+<text x="607.5" y="314" text-anchor="middle" font-size="11" fill="#475569">reset(erase_ram): clears state, restores PC=0x200 &amp; reloads fonts</text>
+<line x1="295" y1="282" x2="360" y2="282" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="327" y="274" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">reads/writes</text>
+</svg>

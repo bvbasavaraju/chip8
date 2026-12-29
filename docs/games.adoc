@@ -1,0 +1,51 @@
+:source-language: c++
+:toc: left
+:toclevels: 4
+
+== Example Games & Assembler Pipeline
+
+Three original, standard CHIP-8 games live in `examples/games/`. Rather than committing opaque hand-assembled hex arrays, every ROM is generated deterministically from readable instructions in `examples/games/build_games.py` using a minimal two-pass assembler (`Chip8Asm`).
+
+=== Design Diagram
+
+image::diagrams/games_pipeline.svg[Example Games Build and Test Pipeline,width=100%]
+
+=== Included Games
+
+[cols="2,2,2,4",options="header"]
+|===
+| ROM | Size | Controls (CHIP-8 / QWERTY) | Gameplay
+
+| `catch.ch8` (Star Catch)
+| 140 bytes
+| `4`/`6` (`Q`/`E`)
+| Move an 8px basket to catch falling stars; `VF` collision triggers beep and score increment.
+
+| `pong.ch8` (Wall Pong)
+| 172 bytes
+| `5`/`8` (`W`/`S`)
+| Single-player Pong bouncing off the right wall; XOR-restores paddle pixels on hit, tracks score, resets on miss.
+
+| `dodge.ch8` (Lane Dodge)
+| 117 bytes
+| `4`/`6` (`Q`/`E`)
+| Steer ship to avoid falling blocks; each dodged wave scores, `VF` collision beeps and restarts.
+|===
+
+All three games require **no emulator quirks** and run on standard CHIP-8, Super-Chip, and XO-Chip.
+
+=== Regenerating & Testing
+
+[source,bash]
+----
+python3 examples/games/build_games.py
+ctest --test-dir build --output-on-failure -R games_test
+----
+
+`test/chip8/games.cpp` loads each `.ch8` binary into `chip8::core_t<chip8::operations_t>`, simulates input, advances dozens of frames, checks framebuffer output, and asserts zero invalid opcodes.
+
+=== Related Documentation
+
+- link:media_runner.html[SDL3 Media Wrappers & Frontend Runner]
+- link:core.html[Core Emulator API Reference]
+- link:index.html[Chip8 Emulator Overview]

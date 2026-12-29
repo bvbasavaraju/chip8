@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 320" width="900" height="320" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+</marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+</marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="900" height="320" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Opcode Specialization Hierarchy (opcodes.hpp)</text>
+<text x="24" y="54" font-size="12" fill="#475569">CRTP base opcode_base&lt;T&gt; enforces operand validation across all 16 opcode families</text>
+<rect x="305" y="76" width="290" height="62" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="450.0" y="100" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">detail::opcode_base&lt;T&gt;</text>
+<text x="450.0" y="119" text-anchor="middle" font-size="11" fill="#475569">validate_operands_and_execute(operands, ops)</text>
+<text x="450.0" y="134" text-anchor="middle" font-size="11" fill="#475569">calls T::validate_operands -&gt; T::execute</text>
+<rect x="30" y="182" width="190" height="102" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<text x="125.0" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0x0 — System / Flow</text>
+<text x="125.0" y="225" text-anchor="middle" font-size="11" fill="#475569">0NNN -&gt; call.perform</text>
+<text x="125.0" y="240" text-anchor="middle" font-size="11" fill="#475569">00E0 -&gt; display.clear</text>
+<text x="125.0" y="255" text-anchor="middle" font-size="11" fill="#475569">00EE -&gt; flow.return</text>
+<text x="125.0" y="270" text-anchor="middle" font-size="11" fill="#475569">valid_nn: {0xE0, 0xEE}</text>
+<polyline points="125,182 125,158 450,158 450,138" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="248" y="182" width="190" height="102" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="343.0" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0x1–0x7, 0x9–0xD</text>
+<text x="343.0" y="225" text-anchor="middle" font-size="11" fill="#475569">1NNN, 2NNN, BNNN (flow)</text>
+<text x="343.0" y="240" text-anchor="middle" font-size="11" fill="#475569">3XNN–5XY0, 9XY0 (cond)</text>
+<text x="343.0" y="255" text-anchor="middle" font-size="11" fill="#475569">6XNN, CXNN (assign)</text>
+<text x="343.0" y="270" text-anchor="middle" font-size="11" fill="#475569">7XNN, ANNN, DXYN</text>
+<polyline points="343,182 343,158 450,158 450,138" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="466" y="182" width="190" height="102" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="561.0" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0x8 — ALU / Bitwise</text>
+<text x="561.0" y="225" text-anchor="middle" font-size="11" fill="#475569">8XY0..8XY7, 8XYE</text>
+<text x="561.0" y="240" text-anchor="middle" font-size="11" fill="#475569">valid_n: array&lt;u8, 9&gt;</text>
+<text x="561.0" y="255" text-anchor="middle" font-size="11" fill="#475569">assign, bitwise, math</text>
+<polyline points="561,182 561,158 450,158 450,138" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="684" y="182" width="190" height="102" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="779.0" y="206" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">0xE &amp; 0xF — I/O / Misc</text>
+<text x="779.0" y="225" text-anchor="middle" font-size="11" fill="#475569">EX9E, EXA1 (keyop)</text>
+<text x="779.0" y="240" text-anchor="middle" font-size="11" fill="#475569">FX07..FX65 (timers, mem,</text>
+<text x="779.0" y="255" text-anchor="middle" font-size="11" fill="#475569">BCD, FX0A, FX29)</text>
+<text x="779.0" y="270" text-anchor="middle" font-size="11" fill="#475569">valid_nn: constexpr array</text>
+<polyline points="779,182 779,158 450,158 450,138" fill="none" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<text x="450" y="304" text-anchor="middle" font-size="11" font-weight="400" fill="#475569">All sub-opcode allowlists use static constexpr std::array + std::span — zero heap allocations per instruction.</text>
+</svg>

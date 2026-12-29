@@ -3,6 +3,8 @@ This repository implements the chip8 emulator
 
 For more details on the implementation can be found in [this github page](https://bvbasavaraju.github.io/chip8/)
 
+For build and test instructions, see the [Building and Testing](docs/chip8_emu.adoc#building-and-testing) section in the documentation.
+
 ## 🤝 Contributing to Chip-8 Project
 Whether you're an experienced emulator developer or just getting started with low-level systems, your help is invaluable for learning and exploring the world of Chip-8. 
 
