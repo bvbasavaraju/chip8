@@ -25,8 +25,9 @@ public:
         operands_t operands;
         auto run  = [&]<std::uint8_t op_val>() -> void {
             auto status = opcode_t<op_val>::decode_operands(operands_, operands);
-            if(!status) {
-                // TODO: Log status
+            if (!status) {
+                ops.invalid.handle();
+                return;
             }
 
             opcode_t<op_val>::template validate_operands_and_execute(operands, ops);
