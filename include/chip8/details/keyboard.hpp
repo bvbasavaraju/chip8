@@ -1,43 +1,93 @@
 #pragma once
 
+#include <cstdint>
+
 namespace chip8 {
 
 template <std::uint8_t val>
 struct key;
 
-template <> key<48> { constexpr static auto value = 48 - '0'; };
+template <>
+struct key<'0'> {
+    constexpr static std::uint8_t value = 0x0;
+};
 
-template <> key<49> { constexpr static auto value = 49 - '0'; };
+template <>
+struct key<'1'> {
+    constexpr static std::uint8_t value = 0x1;
+};
 
-template <> key<50> { constexpr static auto value = 50 - '0'; };
+template <>
+struct key<'2'> {
+    constexpr static std::uint8_t value = 0x2;
+};
 
-template <> key<51> { constexpr static auto value = 51 - '0'; };
+template <>
+struct key<'3'> {
+    constexpr static std::uint8_t value = 0x3;
+};
 
-template <> key<52> { constexpr static auto value = 52 - '0'; };
+template <>
+struct key<'4'> {
+    constexpr static std::uint8_t value = 0x4;
+};
 
-template <> key<53> { constexpr static auto value = 53 - '0'; };
+template <>
+struct key<'5'> {
+    constexpr static std::uint8_t value = 0x5;
+};
 
-template <> key<54> { constexpr static auto value = 54 - '0'; };
+template <>
+struct key<'6'> {
+    constexpr static std::uint8_t value = 0x6;
+};
 
-template <> key<55> { constexpr static auto value = 55 - '0'; };
+template <>
+struct key<'7'> {
+    constexpr static std::uint8_t value = 0x7;
+};
 
-template <> key<56> { constexpr static auto value = 56 - '0'; };
+template <>
+struct key<'8'> {
+    constexpr static std::uint8_t value = 0x8;
+};
 
-template <> key<57> { constexpr static auto value = 57 - '0'; };
+template <>
+struct key<'9'> {
+    constexpr static std::uint8_t value = 0x9;
+};
 
-template <> key<65> { constexpr static auto value = 65 - 'A'; };
+template <>
+struct key<'A'> {
+    constexpr static std::uint8_t value = 0xA;
+};
 
-template <> key<66> { constexpr static auto value = 66 - 'A'; };
+template <>
+struct key<'B'> {
+    constexpr static std::uint8_t value = 0xB;
+};
 
-template <> key<67> { constexpr static auto value = 67 - 'A'; };
+template <>
+struct key<'C'> {
+    constexpr static std::uint8_t value = 0xC;
+};
 
-template <> key<68> { constexpr static auto value = 68 - 'A'; };
+template <>
+struct key<'D'> {
+    constexpr static std::uint8_t value = 0xD;
+};
 
-template <> key<69> { constexpr static auto value = 69 - 'A'; };
+template <>
+struct key<'E'> {
+    constexpr static std::uint8_t value = 0xE;
+};
 
-template <> key<70> { constexpr static auto value = 70 - 'A'; };
+template <>
+struct key<'F'> {
+    constexpr static std::uint8_t value = 0xF;
+};
 
 template <std::uint8_t val>
 constexpr static auto key_v = key<val>::value;
 
-}   // namespace chip8
+} // namespace chip8
