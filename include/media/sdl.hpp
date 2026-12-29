@@ -1,11 +1,13 @@
 #pragma once
 
-// #include <cstdint>
+#include "subsystem_state.hpp"
+
 #include <SDL3/SDL_init.h>
+#include <cstdint>
 
 namespace media {
 
-enum class sub_system {
+enum class sub_system : std::uint32_t {
     AUDIO = SDL_INIT_AUDIO,
     VIDEO = SDL_INIT_VIDEO,
     JOYSTICK = SDL_INIT_JOYSTICK,
@@ -17,113 +19,122 @@ enum class sub_system {
 };
 
 class sdl {
-  private:
-    std::uint32_t flags;
+    private:
+    subsystem_state_t state_;
 
-    bool init_(sub_system sub_sys) {
-        uint32_t sub_sys_ = static_cast<uint32_t>(sub_sys);
-        if(flags & ~sub_sys_) {
-            return 0;
+    auto init_(sub_system sub_sys) -> bool {
+        auto const mask = static_cast<std::uint32_t>(sub_sys);
+        if (!state_.try_init(mask)) {
+            return false;
         }
 
-        flags |= sub_sys_;
-        return SDL_Init(sub_sys_);
+        if (!SDL_InitSubSystem(mask)) {
+            (void)state_.try_close(mask);
+            return false;
+        }
+
+        return true;
     }
 
-    void close_(sub_system sub_sys) {
-        uint32_t sub_sys_ = static_cast<uint32_t>(sub_sys);
-        if(!(flags & ~sub_sys_)) {
+    auto close_(sub_system sub_sys) -> void {
+        auto const mask = static_cast<std::uint32_t>(sub_sys);
+        if (!state_.try_close(mask)) {
             return;
         }
 
-        flags ^= sub_sys_;
-        SDL_QuitSubSystem(sub_sys_);
+        SDL_QuitSubSystem(mask);
     }
 
-  public:
-    sdl()
-     : flags(0)
-    {}
+    public:
+    sdl() = default;
+
+    sdl(sdl const&) = delete;
+    auto operator=(sdl const&) -> sdl& = delete;
 
     ~sdl() {
-        if(flags) {
-            SDL_QuitSubSystem(flags);
+        if (state_.flags() != 0) {
+            SDL_QuitSubSystem(state_.flags());
+            state_.clear();
         }
 
         SDL_Quit();
     }
 
-    bool init(sub_system sub_sys) {
+    [[nodiscard]] auto active_flags() const -> std::uint32_t {
+        return state_.flags();
+    }
+
+    auto init(sub_system sub_sys) -> bool {
         return init_(sub_sys);
     }
 
-    bool init_audio() {
+    auto init_audio() -> bool {
         return init_(sub_system::AUDIO);
     }
 
-    bool init_video() {
+    auto init_video() -> bool {
         return init_(sub_system::VIDEO);
     }
 
-    bool init_joystick() {
+    auto init_joystick() -> bool {
         return init_(sub_system::JOYSTICK);
     }
 
-    bool init_haptic() {
+    auto init_haptic() -> bool {
         return init_(sub_system::HAPTIC);
     }
 
-    bool init_gamepad() {
+    auto init_gamepad() -> bool {
         return init_(sub_system::GAMEPAD);
     }
 
-    bool init_events() {
+    auto init_events() -> bool {
         return init_(sub_system::EVENTS);
     }
 
-    bool init_sensor() {
+    auto init_sensor() -> bool {
         return init_(sub_system::SENSOR);
     }
 
-    bool init_camera() {
+    auto init_camera() -> bool {
         return init_(sub_system::CAMERA);
     }
 
-    void close(sub_system sub_sys) {
+    auto close(sub_system sub_sys) -> void {
         close_(sub_sys);
     }
 
-    void close_audio() {
+    auto close_audio() -> void {
         close_(sub_system::AUDIO);
     }
 
-    void close_video() {
+    auto close_video() -> void {
         close_(sub_system::VIDEO);
     }
 
-    void close_joystick() {
+    auto close_joystick() -> void {
         close_(sub_system::JOYSTICK);
     }
 
-    void close_haptic() {
+    auto close_haptic() -> void {
         close_(sub_system::HAPTIC);
     }
 
-    void close_gamepad() {
+    auto close_gamepad() -> void {
         close_(sub_system::GAMEPAD);
     }
 
-    void close_events() {
+    auto close_events() -> void {
         close_(sub_system::EVENTS);
     }
 
-    void close_sensor() {
+    auto close_sensor() -> void {
         close_(sub_system::SENSOR);
     }
 
-    void close_camera() {
+    auto close_camera() -> void {
         close_(sub_system::CAMERA);
     }
 };
 
-}   // namespace sdl
+} // namespace media

@@ -1,61 +1,96 @@
 #pragma once
 
-#include <SDL2/SDL_video.h>
-#include <SDL2/SDL_render.h>
+#include "subsystem_state.hpp"
+
+#include <SDL3/SDL_render.h>
+#include <SDL3/SDL_video.h>
+#include <cstddef>
+#include <cstdint>
+#include <span>
 
 namespace media {
 
 class window_t {
-  private:
-    SDL_Window * window_ptr;
-    SDL_Renderer * renderer_ptr;    //TODO: move it to its own class!
+    public:
+    using config_t = window_config_t;
 
-    bool create_(char const * title, config_t const & config) {
-        if((window_ptr != nullptr) || (renderer_ptr != nullptr)) {
+    private:
+    SDL_Window* window_ptr{nullptr};
+    SDL_Renderer* renderer_ptr{nullptr}; // TODO: move it to its own class!
+    config_t config_{};
+
+    auto create_(char const* title, config_t const& config) -> bool {
+        if ((window_ptr != nullptr) || (renderer_ptr != nullptr)) {
             return false;
         }
 
-        window_ptr = SDL_CreateWindow(title, config::x, config::y, config::w, config::h, 0);
-        if(!window_ptr) {
+        config_ = config;
+        if (!SDL_CreateWindowAndRenderer(title, config_.scaled_width(), config_.scaled_height(),
+                                          static_cast<SDL_WindowFlags>(config_.flags), &window_ptr,
+                                          &renderer_ptr)) {
+            window_ptr = nullptr;
+            renderer_ptr = nullptr;
             return false;
         }
 
-        renderer_ptr = SDL_CreateRenderer(window_ptr, -1, 0);
-        return (renderer_ptr == nullptr) ? false : true;
+        return true;
     }
 
-  public:
-    struct config_t {
-        constinit static std::size_t x{SDL_WINDOWPOS_CENTERED};
-        constinit static std::size_t y{SDL_WINDOWPOS_CENTERED};
-        constinit static std::size_t w{64};
-        constinit static std::size_t h{32};
-        //TODO: add Window flags!
-        //TODO: add window scaling!
-    };
+    public:
+    window_t() = default;
 
-    window_t()
-    : window_ptr(nullptr),
-    renderer_ptr(nullptr)
-    {}
+    window_t(window_t const&) = delete;
+    auto operator=(window_t const&) -> window_t& = delete;
 
     ~window_t() {
-        if (renderer_ptr) {
+        if (renderer_ptr != nullptr) {
             SDL_DestroyRenderer(renderer_ptr);
         }
 
-        if (window_ptr) {
+        if (window_ptr != nullptr) {
             SDL_DestroyWindow(window_ptr);
         }
     }
 
-    bool create(config_t const & config){
-        return create_("SDL2.0", config);
+    auto create(config_t const& config) -> bool {
+        return create_("CHIP-8", config);
     }
 
-    bool create(const char* title, config_t const & config){
+    auto create(char const* title, config_t const& config) -> bool {
         return create_(title, config);
+    }
+
+    [[nodiscard]] auto window() const -> SDL_Window* {
+        return window_ptr;
+    }
+
+    [[nodiscard]] auto renderer() const -> SDL_Renderer* {
+        return renderer_ptr;
+    }
+
+    auto render_framebuffer(std::span<std::uint8_t const> pixels) -> void {
+        if (renderer_ptr == nullptr) {
+            return;
+        }
+
+        SDL_SetRenderDrawColor(renderer_ptr, 0, 0, 0, 255);
+        SDL_RenderClear(renderer_ptr);
+        SDL_SetRenderDrawColor(renderer_ptr, 255, 255, 255, 255);
+
+        auto const scale = static_cast<float>(config_.scale);
+        for (std::size_t y = 0; y < config_.h; ++y) {
+            for (std::size_t x = 0; x < config_.w; ++x) {
+                auto const idx = y * config_.w + x;
+                if (idx < pixels.size() && pixels[idx] != 0) {
+                    SDL_FRect rect{static_cast<float>(x) * scale, static_cast<float>(y) * scale,
+                                   scale, scale};
+                    SDL_RenderFillRect(renderer_ptr, &rect);
+                }
+            }
+        }
+
+        SDL_RenderPresent(renderer_ptr);
     }
 };
 
-}   // namespace media
+} // namespace media
