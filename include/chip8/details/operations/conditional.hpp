@@ -1,32 +1,44 @@
 #pragma once
 
-#include <operands.hpp>
+#include "../resources.hpp"
+
+#include <cstdint>
+#include <memory>
 
 namespace chip8 {
 
 struct conditional_t {
-    static auto operator()(X_t const& reg1, Y_t const& reg2, bool if_equals) -> void {
-        //TODO
+    private:
+    std::shared_ptr<resources_t> res_{};
+
+    public:
+    auto resources(std::shared_ptr<resources_t> res) -> void {
+        res_ = std::move(res);
     }
 
-    static auto operator==(X_t const& reg1, Y_t const& reg2) -> void {
-        //TODO
+    auto skip_if_reg_equal_to_val(std::uint8_t x, std::uint8_t val) -> void {
+        if (res_->reg(x) == val) {
+            res_->skip_instruction();
+        }
     }
 
-    static auto operator!=(X_t const& reg1, Y_t const& reg2) -> void {
-        //TODO
+    auto skip_if_reg_not_equal_to_val(std::uint8_t x, std::uint8_t val) -> void {
+        if (res_->reg(x) != val) {
+            res_->skip_instruction();
+        }
     }
 
-    static auto operator()(X_t const& reg, NN_t const& val, bool if_equals) -> void {
-        //TODO
+    auto skip_if_reg_equal_to_reg(std::uint8_t x, std::uint8_t y) -> void {
+        if (res_->reg(x) == res_->reg(y)) {
+            res_->skip_instruction();
+        }
     }
 
-    static auto operator==(X_t const& reg, NN_t const& val) -> void {
-        //TODO
-    }
-    
-    static auto operator!=(X_t const& reg, NN_t const& val) -> void {
-        //TODO
+    auto skip_if_reg_not_equal_to_reg(std::uint8_t x, std::uint8_t y) -> void {
+        if (res_->reg(x) != res_->reg(y)) {
+            res_->skip_instruction();
+        }
     }
 };
-}   // namespace chip8
+
+} // namespace chip8

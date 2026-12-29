@@ -12,7 +12,8 @@ add_executable(
     chip8/details/ops.cpp
     chip8/details/resources.cpp
     chip8/details/sprites.cpp
-    chip8/core.cpp)
+    chip8/core.cpp
+    chip8/operations.cpp)
 
 target_include_directories(
     ${CHIP8_TEST} 
