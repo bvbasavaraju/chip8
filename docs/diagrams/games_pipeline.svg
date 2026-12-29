@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+</marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+</marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="900" height="300" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">Example Games Build &amp; Test Pipeline (examples/games/)</text>
+<text x="24" y="54" font-size="12" fill="#475569">Deterministic two-pass CHIP-8 assembler generating verified .ch8 binaries</text>
+<rect x="28" y="92" width="185" height="76" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="120.5" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">build_games.py</text>
+<text x="120.5" y="135" text-anchor="middle" font-size="11" fill="#475569">Two-pass Chip8Asm</text>
+<text x="120.5" y="150" text-anchor="middle" font-size="11" fill="#475569">labels, JP/CALL, DRW,</text>
+<text x="120.5" y="165" text-anchor="middle" font-size="11" fill="#475569">RND, SKP/SKNP, fonts</text>
+<rect x="255" y="76" width="170" height="34" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="340.0" y="98.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">catch.ch8 (140 B)</text>
+<rect x="255" y="118" width="170" height="34" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="340.0" y="140.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">pong.ch8 (172 B)</text>
+<rect x="255" y="160" width="170" height="34" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="340.0" y="182.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">dodge.ch8 (117 B)</text>
+<rect x="468" y="92" width="185" height="76" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="560.5" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">load_rom_file()</text>
+<text x="560.5" y="135" text-anchor="middle" font-size="11" fill="#475569">core_t&lt;operations_t&gt;</text>
+<text x="560.5" y="150" text-anchor="middle" font-size="11" fill="#475569">runs at PC = 0x200</text>
+<text x="560.5" y="165" text-anchor="middle" font-size="11" fill="#475569">no quirks required</text>
+<rect x="695" y="76" width="178" height="50" rx="8" fill="#f1f5f9" stroke="#475569" stroke-width="1.6"/>
+<text x="784.0" y="100" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">games_test (GTest)</text>
+<text x="784.0" y="119" text-anchor="middle" font-size="11" fill="#475569">verifies frames, keys,</text>
+<text x="784.0" y="134" text-anchor="middle" font-size="11" fill="#475569">zero invalid opcodes</text>
+<rect x="695" y="140" width="178" height="50" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="784.0" y="164" text-anchor="middle" font-size="11.5" font-weight="700" fill="#0f172a">with_sdl runner</text>
+<text x="784.0" y="183" text-anchor="middle" font-size="11" fill="#475569">playable interactively</text>
+<text x="784.0" y="198" text-anchor="middle" font-size="11" fill="#475569">Q/E (4/6) or W/S (5/8)</text>
+<line x1="213" y1="120" x2="255" y2="93" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="213" y1="130" x2="255" y2="135" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="213" y1="140" x2="255" y2="177" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="425" y1="93" x2="468" y2="120" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="425" y1="135" x2="468" y2="130" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="425" y1="177" x2="468" y2="140" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="653" y1="118" x2="695" y2="101" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="653" y1="142" x2="695" y2="165" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<rect x="28" y="224" width="270" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="163.0" y="254.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Star Catch: Q/E | VF catch + beep</text>
+<rect x="315" y="224" width="270" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="450.0" y="254.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Wall Pong: W/S | XOR paddle bounce</text>
+<rect x="602" y="224" width="270" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="737.0" y="254.0" text-anchor="middle" font-size="11" font-weight="600" fill="#0f172a">Lane Dodge: Q/E | VF hit -&gt; restart</text>
+</svg>

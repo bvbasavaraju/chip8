@@ -4,7 +4,11 @@
 
 == The `SupportsChip8Ops` Concept
 
-The `SupportsChip8Ops` concept is a C++ constraint that ensures any operations handler provided to the `core_t` emulator implements all the required methods for Chip8 instruction execution. This concept acts as an interface contract, guaranteeing that the core can safely call the necessary operations (such as register access, memory manipulation, timers, graphics, and input handling) without knowing the concrete implementation. Internally, it requires several other concepts, each representing a group of related operations.
+The `SupportsChip8Ops` concept is a C++20 constraint that ensures any operations handler provided to the `core_t` emulator implements all the required methods for Chip8 instruction execution. This concept acts as an interface contract, guaranteeing that the core can safely call the necessary operations without knowing the concrete implementation. The repository ships a complete header-only implementation in `include/chip8/operations.hpp` (`chip8::operations_t`) with configurable `chip8::quirks_t` (`reset_vf_on_logic`, `shift_uses_vy`, `increment_i_on_dump_load`, `wrap_sprites`).
+
+=== Design Diagram
+
+image::diagrams/operations_design.svg[SupportsChip8Ops Concept and operations_t Design,width=100%]
 
 === Internally Required Concepts
 

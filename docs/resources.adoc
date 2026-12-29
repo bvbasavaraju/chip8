@@ -1,0 +1,27 @@
+:source-language: c++
+:toc: left
+:toclevels: 4
+
+== Memory Map, Machine State & ROM Loader
+
+`chip8::resources_t` (in `include/chip8/details/resources.hpp`) owns all mutable state of the CHIP-8 virtual machine. Layout constants live in `include/chip8/details/memory.hpp` and the 16 built-in hexadecimal font glyphs live in `include/chip8/details/sprites.hpp`.
+
+=== Design Diagram
+
+image::diagrams/memory_resources.svg[Memory Map and resources_t State Layout,width=100%]
+
+=== Key Responsibilities
+
+- **Standard Entry Point (`0x200`)**: `load_program()` and `load_rom()` write bytes starting at `program_start` (`0x200`) with strict bounds checking (`start_addr + byte_len <= RAM_SIZE`) and set `PC = start_addr`.
+- **Built-in Fonts (`0x050`–`0x09F`)**: All 16 4x5 glyphs (`0`–`F`) are copied into RAM on construction and when `reset(true)` is called.
+- **Safe Instruction Fetch**: `read_instruction()` performs sequenced big-endian byte reads (`hi`, then `lo`) and increments `PC` by 2, avoiding unsequenced-evaluation UB.
+- **Display Framebuffer (`64x32`)**: `xor_pixel(x, y)` toggles a monochrome pixel, sets `display_dirty_`, and returns `true` if a lit pixel was erased (driving `VF` collision detection).
+- **Bounded Call Stack**: `push_stack()` / `pop_stack()` enforce the standard 16-level limit.
+- **Keypad & 60 Hz Timers**: Tracks 16 boolean key states (`first_pressed_key()` supports blocking `FX0A`) and decrements `delay_timer_` and `sound_timer_` via `tick_timers()`.
+
+=== Related Documentation
+
+- link:core.html[Core Emulator API Reference]
+- link:operations.html[The `SupportsChip8Ops` Concept & `operations_t`]
+- link:media_runner.html[SDL3 Media Wrappers & Frontend Runner]
+- link:index.html[Chip8 Emulator Overview]

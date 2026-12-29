@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 320" width="920" height="320" font-family="Inter, -apple-system, BlinkMacSystemFont, Segoe UI, sans-serif">
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#475569"/>
+</marker>
+<marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#2563eb"/>
+</marker>
+<marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+<path d="M 0 1 L 10 5 L 0 9 z" fill="#16a34a"/>
+</marker>
+</defs>
+<rect x="0" y="0" width="920" height="320" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="24" y="34" font-size="18" font-weight="700" fill="#0f172a">SDL3 Frontend &amp; Media Wrapper Loop</text>
+<text x="24" y="54" font-size="12" fill="#475569">examples/with_sdl/main.cpp + include/chip8/{rom_loader,keymap}.hpp + include/media/*.hpp</text>
+<rect x="28" y="92" width="165" height="68" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+<text x="110.5" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">Startup</text>
+<text x="110.5" y="135" text-anchor="middle" font-size="11" fill="#475569">load_rom_file(argv[1])</text>
+<text x="110.5" y="150" text-anchor="middle" font-size="11" fill="#475569">cpu.load_rom(*rom)</text>
+<text x="110.5" y="165" text-anchor="middle" font-size="11" fill="#475569">sdl.init_video()</text>
+<rect x="232" y="92" width="170" height="68" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="317.0" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">1. Poll SDL Events</text>
+<text x="317.0" y="135" text-anchor="middle" font-size="11" fill="#475569">SDL_PollEvent</text>
+<text x="317.0" y="150" text-anchor="middle" font-size="11" fill="#475569">map_key_char(key)</text>
+<text x="317.0" y="165" text-anchor="middle" font-size="11" fill="#475569">res.set_key(k, down)</text>
+<rect x="442" y="92" width="185" height="68" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="534.5" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">2. Step CPU (~700 IPS)</text>
+<text x="534.5" y="135" text-anchor="middle" font-size="11" fill="#475569">while elapsed &gt;= period</text>
+<text x="534.5" y="150" text-anchor="middle" font-size="11" fill="#475569">cpu.step()</text>
+<text x="534.5" y="165" text-anchor="middle" font-size="11" fill="#475569">fetch/decode/execute</text>
+<rect x="667" y="92" width="225" height="68" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.6"/>
+<text x="779.5" y="116" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">3. 60 Hz Tick &amp; Render</text>
+<text x="779.5" y="135" text-anchor="middle" font-size="11" fill="#475569">res.tick_timers()</text>
+<text x="779.5" y="150" text-anchor="middle" font-size="11" fill="#475569">if display_dirty():</text>
+<text x="779.5" y="165" text-anchor="middle" font-size="11" fill="#475569">window.render_framebuffer()</text>
+<line x1="193" y1="126" x2="232" y2="126" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="402" y1="126" x2="442" y2="126" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<line x1="627" y1="126" x2="667" y2="126" stroke="#475569" stroke-width="1.7" marker-end="url(#arrow)"/>
+<polyline points="780,160 780,192 317,192 317,160" fill="none" stroke="#475569" stroke-width="1.7" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+<text x="548" y="186" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">SDL_Delay(1) until QUIT / ESC</text>
+<rect x="28" y="220" width="265" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="160.5" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">media::subsystem_state_t</text>
+<text x="160.5" y="263" text-anchor="middle" font-size="11" fill="#475569">SDL-free bitmask tracker</text>
+<text x="160.5" y="278" text-anchor="middle" font-size="11" fill="#475569">try_init / try_close (unit tested)</text>
+<text x="160.5" y="293" text-anchor="middle" font-size="11" fill="#475569">prevents duplicate/invalid ops</text>
+<rect x="325" y="220" width="265" height="72" rx="8" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.6"/>
+<text x="457.5" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">media::window_t (SDL3)</text>
+<text x="457.5" y="263" text-anchor="middle" font-size="11" fill="#475569">SDL_CreateWindowAndRenderer</text>
+<text x="457.5" y="278" text-anchor="middle" font-size="11" fill="#475569">window_config_t (scale=12 -&gt; 768x384)</text>
+<text x="457.5" y="293" text-anchor="middle" font-size="11" fill="#475569">RAII cleanup on destroy</text>
+<rect x="622" y="220" width="270" height="72" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+<text x="757.0" y="244" text-anchor="middle" font-size="13" font-weight="700" fill="#0f172a">chip8::map_key_char()</text>
+<text x="757.0" y="263" text-anchor="middle" font-size="11" fill="#475569">1 2 3 4 -&gt; 1 2 3 C | Q W E R -&gt; 4 5 6 D</text>
+<text x="757.0" y="278" text-anchor="middle" font-size="11" fill="#475569">A S D F -&gt; 7 8 9 E | Z X C V -&gt; A 0 B F</text>
+<text x="757.0" y="293" text-anchor="middle" font-size="11" fill="#475569">constexpr &amp; case-insensitive</text>
+</svg>

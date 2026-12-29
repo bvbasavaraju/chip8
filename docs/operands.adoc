@@ -19,7 +19,9 @@ These operand types are used in various combinations to form the full instructio
 
 == Operands API Design
 
-The operands API is designed to provide a type-safe, extensible, and convenient way to extract and validate operands from a 16-bit instruction. Each operand type is represented by a template specialization of `operand_t<T>`, and all operands for an instruction are grouped in the `operands_t` struct.
+image::diagrams/operands_layout.svg[16-Bit Instruction Layout and Operands API,width=100%]
+
+The operands API is designed to provide a type-safe, zero-allocation, and extensible way to extract and validate operands from a 16-bit instruction. Each operand type is represented by a template specialization of `operand_t<T>`, validated against `std::span<T const>` allowlists, and grouped in the `operands_t` struct.
 
 === Key Components
 

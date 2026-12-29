@@ -34,10 +34,12 @@ A Chip8 instruction is a 16-bit value, where the upper 4 bits (the "opcode") det
 
 == Opcode API Design
 
+image::diagrams/opcodes_design.svg[Opcode Specialization Hierarchy,width=100%]
+
 The opcode API is built around the `opcode_t<op>` template struct, where each opcode (0x0 to 0xF) is a specialization. Each specialization provides:
 
 - `decode_operands(uint16_t inst, operands_t& operands)`: Extracts operands from the instruction.
-- `validate_operands(const operands_t&)`: Checks if operands are valid for this opcode.
+- `validate_operands(const operands_t&)`: Checks if operands are valid for this opcode using `static constexpr std::array` allowlists (zero heap allocations).
 - `execute(const operands_t&, Operations_t&)`: Executes the instruction logic using the provided operations handler.
 
 A base class (`opcode_base`) provides a helper to validate operands and dispatch execution.
@@ -69,7 +71,8 @@ template <> struct opcode_t<0xE> : detail::opcode_base<opcode_t<0xE>> {
         return true;
     }
     static auto validate_operands(const operands_t& operands) -> bool {
-        return operands.X_is_valid() && operands.NN_is_valid({{0x9E, 0xA1}});
+        static constexpr std::array<std::uint8_t, 2> valid_nn{0x9E, 0xA1};
+        return operands.X_is_valid() && operands.NN_is_valid(valid_nn);
     }
     template <typename Operations_t>
     static void execute(const operands_t& operands, Operations_t& ops) {

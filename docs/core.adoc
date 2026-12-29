@@ -18,24 +18,37 @@ chip8::core_t<chip8::operations_t> core(ops);
 
 The `operations_t` type must satisfy the `SupportsChip8Ops` concept, ensuring it provides all necessary methods for instruction execution.
 
+=== Design Diagram
+
+image::diagrams/core_cycle.svg[Core Fetch-Decode-Execute Cycle,width=100%]
+
 === Core API Methods
 
-- `fetch() -> std::uint16_t`  
-  Fetches the next instruction (opcode) from memory.
+- `fetch() -> std::uint16_t`
+  Fetches the next big-endian 16-bit instruction from `resources_t` and advances `PC` by 2.
 
-- `decode(instruction) -> instruction_t`  
+- `decode(instruction) -> instruction_t`
   Decodes the fetched instruction into an executable instruction object.
 
-- `execute(const instruction_t& inst) -> void`  
+- `execute(const instruction_t& inst) -> void`
   Executes the decoded instruction using the provided operations handler.
 
-- `load_program(const std::vector<std::uint16_t>& pgm) -> bool`  
-  Loads a Chip8 program (ROM) into emulator memory.
+- `step() -> void`
+  Convenience wrapper performing `fetch()`, `decode()`, and `execute()` in one call.
 
-- `resources() -> resources_t&`  
+- `load_program(const std::vector<std::uint16_t>& pgm, std::uint16_t start_addr = program_start) -> bool`
+  Loads a list of 16-bit instructions into emulator memory starting at `0x200` by default.
+
+- `load_rom(std::span<std::uint8_t const> bytes, std::uint16_t start_addr = program_start) -> bool`
+  Loads raw `.ch8` ROM bytes into emulator memory starting at `0x200` by default.
+
+- `reset(bool erase_ram = true) -> void`
+  Resets registers, timers, display, keypad, call stack, `PC` (`0x200`), and optionally reloads font sprites into `0x050`.
+
+- `resources() -> resources_t&`
   Returns a reference to the emulator's resources (memory, registers, timers, etc.).
 
-- `resources() const -> const resources_t&`  
+- `resources() const -> const resources_t&`
   Returns a const reference to the emulator's resources.
 
 === Features

@@ -22,6 +22,7 @@ jobs:
     - name: Build documentation
       run: |
         mkdir -p ./generated-html
+        cp -r docs/diagrams ./generated-html/diagrams
         asciidoctor docs/index.adoc -o ./generated-html/index.html
         asciidoctor docs/chip8_emu.adoc -o ./generated-html/chip8_emu.html
         asciidoctor docs/core.adoc -o ./generated-html/core.html
@@ -29,7 +30,10 @@ jobs:
         asciidoctor docs/opcodes.adoc -o ./generated-html/opcodes.html
         asciidoctor docs/operands.adoc -o ./generated-html/operands.html
         asciidoctor docs/operations.adoc -o ./generated-html/operations.html
-        ls -la ./generated-html
+        asciidoctor docs/resources.adoc -o ./generated-html/resources.html
+        asciidoctor docs/media_runner.adoc -o ./generated-html/media_runner.html
+        asciidoctor docs/games.adoc -o ./generated-html/games.html
+        ls -la ./generated-html ./generated-html/diagrams
     - name: Upload artifacts
       uses: actions/upload-pages-artifact@v3
       with:

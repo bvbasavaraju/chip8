@@ -6,14 +6,18 @@
 
 The `instruction_t` struct encapsulates the logic for decoding and executing Chip8 instructions. It is designed for modularity and extensibility, allowing developers to easily add support for new opcodes.
 
+=== Design Diagram
+
+image::diagrams/instruction_flow.svg[Instruction Dispatch Flow,width=100%]
+
 === Structure and Usage
 
-- **Decoding:**  
+- **Decoding:**
   The static method `instruction_t::decode(std::uint16_t inst)` creates an `instruction_t` object from a 16-bit instruction word. It extracts the opcode (the upper 4 bits) and the operands (the lower 12 bits).
 
-- **Execution:**  
+- **Execution:**
   The `execute(Operations_t &ops)` method dispatches execution based on the opcode. It uses a switch statement to select the correct opcode handler, then:
-  - Decodes operands using `opcode_t<op_val>::decode_operands`.
+  - Decodes operands using `opcode_t<op_val>::decode_operands`. If decoding returns `false`, it short-circuits to `ops.invalid.handle()` and returns early.
   - Validates and executes the instruction with `opcode_t<op_val>::validate_operands_and_execute`.
 
 === Extending for New Opcodes
