@@ -67,6 +67,58 @@ This modular approach is tightly integrated with:
 
 By separating opcode decoding, operand handling, and instruction execution, the emulator codebase remains clean and maintainable. Developers can expand the instruction set by simply adding new instruction definitions and handlers, without modifying the core emulation loop. This design encourages experimentation and supports future enhancements.
 
+== Building and Testing
+
+This is a header-only C++20 CMake project (`chip8` is defined as an `INTERFACE` library in `CMakeLists.txt`).
+
+=== Prerequisites
+
+- **CMake** >= `3.25.1`
+- **C++20 compiler** (GCC, Clang, or MSVC)
+- **Internet access** on the first configure (CMake uses `FetchContent` to download GoogleTest for tests and SDL3 for the example)
+
+=== Build & Run Tests (default)
+
+Unit tests are enabled by default when building at the top level (`CHIP8_BUILD_TESTS=ON`):
+
+[source,bash]
+----
+cmake -S . -B build
+cmake --build build
+ctest --test-dir build --output-on-failure
+----
+
+=== Build with the SDL3 Example
+
+The example is off by default. Enable it with `-DINCLUDE_EXAMPLE=ON`:
+
+[source,bash]
+----
+cmake -S . -B build -DINCLUDE_EXAMPLE=ON
+cmake --build build
+----
+
+This builds the `with_sdl` target (`examples/with_sdl/CMakeLists.txt`) into `build/<config>/with_sdl` (for example, `build/Debug/with_sdl`).
+
+=== CMake Options
+
+[cols="2,1,4",options="header"]
+|===
+| Option | Default | Description
+| `CMAKE_BUILD_TYPE` | `Debug` | Build configuration (`Debug`, `Release`, etc.)
+| `CHIP8_BUILD_TESTS` | `ON` (top-level) | Fetch GoogleTest and build `chip8_test`
+| `INCLUDE_EXAMPLE` | `OFF` | Include `examples/` in the build
+| `INCLUDE_SDL_EXAMPLE` | `ON` (when `INCLUDE_EXAMPLE=ON`) | Fetch SDL3 (`main` branch) and build `with_sdl`
+|===
+
+For example, a Release build with the example and without tests:
+
+[source,bash]
+----
+cmake -S . -B build -DCMAKE_BUILD_TYPE=Release -DINCLUDE_EXAMPLE=ON -DCHIP8_BUILD_TESTS=OFF
+cmake --build build
+----
+
 == Feature Design Documentation
 
 - link:core.html[Core Emulator API & Fetch-Decode-Execute Design]
